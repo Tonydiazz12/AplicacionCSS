@@ -1,0 +1,246 @@
+/* --- Variables y Reset --- */
+:root {
+    --bg-color: #222327;
+    --nav-color: #ffffff;
+    --indicator-color: #29fd53;
+}
+
+body {
+    background-color: var(--bg-color) !important;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   ANIMACIÓN 1: Magic Social Share Menu 
+   ========================================= */
+.menu {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu .toggle {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 1.25s;
+    z-index: 5;
+}
+
+.menu.active .toggle {
+    transform: rotate(360deg);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15),
+        0 0 0 2px #333,
+        0 0 0 8px #fff;
+}
+
+.menu li {
+    position: absolute;
+    left: 0;
+    list-style: none;
+    transition: 0.5s;
+    transform-origin: 140px;
+    transition-delay: calc(0.1s * var(--i));
+}
+
+.menu.active li {
+    /* Despliega los 6 iconos en círculo (360 / 6 = 60 grados) */
+    transform: rotate(calc(360deg / 6 * var(--i)));
+}
+
+.menu li a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    transform: rotate(calc(360deg / -6 * var(--i)));
+    /* Contrarrota para que el icono quede derecho */
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+    color: var(--clr);
+    font-size: 1.5em;
+    transition: 0.5s;
+}
+
+.menu li a:hover {
+    color: #fff;
+    background: var(--clr);
+}
+
+/* =========================================
+   ANIMACIÓN 2: Animated Navbar Inferior
+   ========================================= */
+.nav-container-bottom {
+    position: fixed;
+    bottom: 80px;
+    /* Sobre el footer */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.navigation {
+    position: relative;
+    width: 400px;
+    height: 70px;
+    background: var(--nav-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.navigation ul {
+    display: flex;
+    width: 350px;
+    padding: 0;
+    margin: 0;
+}
+
+.navigation ul li {
+    position: relative;
+    list-style: none;
+    width: 70px;
+    height: 70px;
+    z-index: 1;
+}
+
+.navigation ul li a {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.navigation ul li a .icon {
+    position: relative;
+    display: block;
+    line-height: 75px;
+    font-size: 1.5em;
+    text-align: center;
+    transition: 0.5s;
+    color: var(--bg-color);
+}
+
+.navigation ul li.active a .icon {
+    transform: translateY(-32px);
+    color: #fff;
+}
+
+.navigation ul li a .text {
+    position: absolute;
+    color: var(--bg-color);
+    font-weight: 400;
+    font-size: 0.75em;
+    letter-spacing: 0.05em;
+    transition: 0.5s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.navigation ul li.active a .text {
+    opacity: 1;
+    transform: translateY(10px);
+}
+
+/* El círculo indicador */
+.indicator {
+    position: absolute;
+    top: -50%;
+    width: 70px;
+    height: 70px;
+    background: var(--indicator-color);
+    border-radius: 50%;
+    border: 6px solid var(--bg-color);
+    transition: 0.5s;
+}
+
+/* Efecto visual de curva en el indicador (Before y After) */
+.indicator::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border-top-right-radius: 20px;
+    box-shadow: 1px -10px 0 0 var(--bg-color);
+}
+
+.indicator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -22px;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border-top-left-radius: 20px;
+    box-shadow: -1px -10px 0 0 var(--bg-color);
+}
+
+/* Posiciones dinámicas del indicador (5 elementos) */
+.navigation ul li:nth-child(1).active~.indicator {
+    transform: translateX(calc(70px * 0));
+}
+
+.navigation ul li:nth-child(2).active~.indicator {
+    transform: translateX(calc(70px * 1));
+}
+
+.navigation ul li:nth-child(3).active~.indicator {
+    transform: translateX(calc(70px * 2));
+}
+
+.navigation ul li:nth-child(4).active~.indicator {
+    transform: translateX(calc(70px * 3));
+}
+
+.navigation ul li:nth-child(5).active~.indicator {
+    transform: translateX(calc(70px * 4));
+}
+
+/* Efecto Ripple (Onda al hacer clic) */
+.ripple {
+    position: absolute;
+    background: rgba(41, 253, 83, 0.4);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border-radius: 50%;
+    animation: animateRipple 0.5s linear infinite;
+}
+
+@keyframes animateRipple {
+    0% {
+        width: 0px;
+        height: 0px;
+        opacity: 0.5;
+    }
+
+    100% {
+        width: 100px;
+        height: 100px;
+        opacity: 0;
+    }
+}
