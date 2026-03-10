@@ -25,6 +25,80 @@ body {
 }
 
 /* =========================================
+   EFECTO CRISTAL (Glassmorphism) GENERAL
+   ========================================= */
+.glass-panel {
+    background: rgba(0, 0, 0, 0.4) !important;
+    /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(10px);
+    /* El efecto de desenfoque o vidrio */
+    -webkit-backdrop-filter: blur(10px);
+    /* Soporte para Safari */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* Un borde sutil brillante */
+}
+
+footer.glass-panel {
+    border-bottom: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   ACTUALIZACIÓN 1: Magic Social Share Menu 
+   ========================================= */
+.menu .toggle {
+    /* Mantenemos el tamaño, pero cambiamos el fondo y color */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    /* Icono blanco para resaltar */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.menu.active .toggle {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.menu li a {
+    /* Iconos sociales de cristal */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* =========================================
+   ACTUALIZACIÓN 2: Animated Navbar Inferior
+   ========================================= */
+.navigation {
+    /* Convertimos la barra inferior en cristal */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Aseguramos que los iconos y el texto inferior sean blancos para contrastar */
+.navigation ul li a .icon,
+.navigation ul li a .text {
+    color: #ffffff;
+}
+
+/* Ajustamos el indicador para el diseño transparente */
+.indicator {
+    background: var(--indicator-color);
+    /* Le damos un borde del mismo color semitransparente que la barra para que parezca un hueco */
+    border: 6px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Ocultamos las "esquinas" sólidas del diseño original porque no son compatibles con fondos transparentes */
+.indicator::before,
+.indicator::after {
+    display: none;
+}
+
+/* =========================================
    ANIMACIÓN 1: Magic Social Share Menu 
    ========================================= */
 .menu {
