@@ -70,7 +70,8 @@ footer.glass-panel {
     left: 0;
     list-style: none;
     transition: 0.5s;
-    transform-origin: 140px; /* Aquí controlas qué tan grande es el círculo */
+    transform-origin: 140px;
+    /* Aquí controlas qué tan grande es el círculo */
     transition-delay: calc(0.1s * var(--i));
 }
 
@@ -102,9 +103,11 @@ footer.glass-panel {
     background: var(--clr);
 }
 
+
 /* =========================================
-   ANIMACIÓN 2: Animated Navbar Inferior (Cristal)
+   ANIMACIÓN 2: Animated Navbar Inferior (Recorte Dinámico)
    ========================================= */
+
 .nav-container-bottom {
     position: fixed;
     bottom: 80px;
@@ -113,20 +116,82 @@ footer.glass-panel {
     z-index: 1000;
 }
 
+/* 1. Registramos la variable que moverá el hueco */
+@property --hole-x {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 60px;
+}
+
+.nav-container-bottom {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 2. El contenedor  principal (sin fondo, solo estructura) */
 .navigation {
     position: relative;
     width: 400px;
     height: 70px;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1;
 }
 
+/* 3. El Cristal real que vamos a recortar con la máscara SVG */
+.navigation::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+    /* MÁSCARA MÁGICA: Dibuja un hueco curvo y perfecto */
+    -webkit-mask-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='70'%3E%3Cpath d='M0,0 L950,0 C965,0 965,35 1000,35 C1035,35 1035,0 1050,0 L2000,0 L2000,70 L0,70 Z' fill='black'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='70'%3E%3Cpath d='M0,0 L950,0 C965,0 965,35 1000,35 C1035,35 1035,0 1050,0 L2000,0 L2000,70 L0,70 Z' fill='black'/%3E%3C/svg%3E");
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    /* Movemos el hueco usando la variable */
+    -webkit-mask-position: calc(var(--hole-x) - 1000px) 0;
+    mask-position: calc(var(--hole-x) - 1000px) 0;
+
+    transition: --hole-x 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: -1;
+}
+
+/* 4. Conectamos la posición del hueco con el icono sobre el que tienes el ratón */
+.navigation:has(ul li:nth-child(1).active)::before {
+    --hole-x: 60px;
+}
+
+.navigation:has(ul li:nth-child(2).active)::before {
+    --hole-x: 130px;
+}
+
+.navigation:has(ul li:nth-child(3).active)::before {
+    --hole-x: 200px;
+}
+
+.navigation:has(ul li:nth-child(4).active)::before {
+    --hole-x: 270px;
+}
+
+.navigation:has(ul li:nth-child(5).active)::before {
+    --hole-x: 340px;
+}
+
+/* Estilos de la lista e iconos */
 .navigation ul {
     display: flex;
     width: 350px;
@@ -154,11 +219,6 @@ footer.glass-panel {
     text-decoration: none;
 }
 
-.navigation ul li a .icon,
-.navigation ul li a .text {
-    color: #ffffff;
-}
-
 .navigation ul li a .icon {
     position: relative;
     display: block;
@@ -166,6 +226,7 @@ footer.glass-panel {
     font-size: 1.5em;
     text-align: center;
     transition: 0.5s;
+    color: #ffffff;
 }
 
 .navigation ul li.active a .icon {
@@ -174,6 +235,7 @@ footer.glass-panel {
 
 .navigation ul li a .text {
     position: absolute;
+    color: #ffffff;
     font-weight: 400;
     font-size: 0.75em;
     letter-spacing: 0.05em;
@@ -187,41 +249,59 @@ footer.glass-panel {
     transform: translateY(10px);
 }
 
-/* El círculo indicador transparente */
+/* 5. La Pelotita Verde (Limpiamos los trucos viejos) */
 .indicator {
     position: absolute;
-    top: -50%;
-    width: 70px;
-    height: 70px;
+    top: -25px;
+    /* Altura perfecta para encajar en el hueco */
+    left: 30px;
+    /* Centrado dentro de su espacio */
+    width: 60px;
+    height: 60px;
     background: var(--indicator-color);
     border-radius: 50%;
-    border: 6px solid rgba(0, 0, 0, 0.2);
-    transition: 0.5s;
+    transition: 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Le agregamos un leve resplandor neón para que destaque en el cristal */
+    box-shadow: 0 0 15px rgba(41, 253, 83, 0.4);
 }
 
+/* Borramos las curvas falsas porque ahora tenemos un hueco real */
 .indicator::before,
 .indicator::after {
     display: none;
 }
 
-/* Posiciones dinámicas del indicador (5 elementos) */
-.navigation ul li:nth-child(1).active~.indicator { transform: translateX(calc(70px * 0)); }
-.navigation ul li:nth-child(2).active~.indicator { transform: translateX(calc(70px * 1)); }
-.navigation ul li:nth-child(3).active~.indicator { transform: translateX(calc(70px * 2)); }
-.navigation ul li:nth-child(4).active~.indicator { transform: translateX(calc(70px * 3)); }
-.navigation ul li:nth-child(5).active~.indicator { transform: translateX(calc(70px * 4)); }
+/* Movimiento de la pelotita */
+.navigation ul li:nth-child(1).active~.indicator {
+    transform: translateX(calc(70px * 0));
+}
 
-/* Efecto Ripple (Onda al hacer clic/hover) */
-.ripple {
-    position: absolute;
-    background: rgba(41, 253, 83, 0.4);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    border-radius: 50%;
-    animation: animateRipple 0.5s linear infinite;
+.navigation ul li:nth-child(2).active~.indicator {
+    transform: translateX(calc(70px * 1));
+}
+
+.navigation ul li:nth-child(3).active~.indicator {
+    transform: translateX(calc(70px * 2));
+}
+
+.navigation ul li:nth-child(4).active~.indicator {
+    transform: translateX(calc(70px * 3));
+}
+
+.navigation ul li:nth-child(5).active~.indicator {
+    transform: translateX(calc(70px * 4));
 }
 
 @keyframes animateRipple {
-    0% { width: 0px; height: 0px; opacity: 0.5; }
-    100% { width: 100px; height: 100px; opacity: 0; }
+    0% {
+        width: 0px;
+        height: 0px;
+        opacity: 0.5;
+    }
+
+    100% {
+        width: 100px;
+        height: 100px;
+        opacity: 0;
+    }
 }
