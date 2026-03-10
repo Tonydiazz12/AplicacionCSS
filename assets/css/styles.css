@@ -6,7 +6,21 @@
 }
 
 body {
-    background-color: var(--bg-color) !important;
+    /* Ruta a tu imagen. Los dos puntos (..) nos sacan de la carpeta 'css' para entrar a 'images' */
+    background-image: url('../img/background.jpg');
+
+    /* Hace que la imagen cubra toda la pantalla sin distorsionarse */
+    background-size: cover;
+
+    /* Centra la imagen en la pantalla */
+    background-position: center;
+
+    /* Evita que la imagen se repita como un mosaico si la pantalla es muy grande */
+    background-repeat: no-repeat;
+
+    /* Mantiene la imagen fija en el fondo aunque el usuario haga scroll hacia abajo */
+    background-attachment: fixed;
+
     overflow-x: hidden;
 }
 
