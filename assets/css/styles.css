@@ -6,21 +6,11 @@
 }
 
 body {
-    /* Ruta a tu imagen. Los dos puntos (..) nos sacan de la carpeta 'css' para entrar a 'images' */
     background-image: url('../img/background.jpg');
-
-    /* Hace que la imagen cubra toda la pantalla sin distorsionarse */
     background-size: cover;
-
-    /* Centra la imagen en la pantalla */
     background-position: center;
-
-    /* Evita que la imagen se repita como un mosaico si la pantalla es muy grande */
     background-repeat: no-repeat;
-
-    /* Mantiene la imagen fija en el fondo aunque el usuario haga scroll hacia abajo */
     background-attachment: fixed;
-
     overflow-x: hidden;
 }
 
@@ -29,13 +19,9 @@ body {
    ========================================= */
 .glass-panel {
     background: rgba(0, 0, 0, 0.4) !important;
-    /* Fondo oscuro semitransparente */
     backdrop-filter: blur(10px);
-    /* El efecto de desenfoque o vidrio */
     -webkit-backdrop-filter: blur(10px);
-    /* Soporte para Safari */
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    /* Un borde sutil brillante */
 }
 
 footer.glass-panel {
@@ -44,62 +30,7 @@ footer.glass-panel {
 }
 
 /* =========================================
-   ACTUALIZACIÓN 1: Magic Social Share Menu 
-   ========================================= */
-.menu .toggle {
-    /* Mantenemos el tamaño, pero cambiamos el fondo y color */
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    /* Icono blanco para resaltar */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.menu.active .toggle {
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 0 8px rgba(255, 255, 255, 0.1);
-}
-
-.menu li a {
-    /* Iconos sociales de cristal */
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-}
-
-/* =========================================
-   ACTUALIZACIÓN 2: Animated Navbar Inferior
-   ========================================= */
-.navigation {
-    /* Convertimos la barra inferior en cristal */
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
-
-/* Aseguramos que los iconos y el texto inferior sean blancos para contrastar */
-.navigation ul li a .icon,
-.navigation ul li a .text {
-    color: #ffffff;
-}
-
-/* Ajustamos el indicador para el diseño transparente */
-.indicator {
-    background: var(--indicator-color);
-    /* Le damos un borde del mismo color semitransparente que la barra para que parezca un hueco */
-    border: 6px solid rgba(0, 0, 0, 0.2);
-}
-
-/* Ocultamos las "esquinas" sólidas del diseño original porque no son compatibles con fondos transparentes */
-.indicator::before,
-.indicator::after {
-    display: none;
-}
-
-/* =========================================
-   ANIMACIÓN 1: Magic Social Share Menu 
+   ANIMACIÓN 1: Magic Social Share Menu (8 Iconos + Cristal)
    ========================================= */
 .menu {
     position: relative;
@@ -114,13 +45,15 @@ footer.glass-panel {
     position: relative;
     width: 60px;
     height: 60px;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #333;
+    color: #fff;
     font-size: 2rem;
     cursor: pointer;
     transition: 1.25s;
@@ -129,9 +62,7 @@ footer.glass-panel {
 
 .menu.active .toggle {
     transform: rotate(360deg);
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15),
-        0 0 0 2px #333,
-        0 0 0 8px #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 0 8px rgba(255, 255, 255, 0.1);
 }
 
 .menu li {
@@ -139,13 +70,13 @@ footer.glass-panel {
     left: 0;
     list-style: none;
     transition: 0.5s;
-    transform-origin: 140px;
+    transform-origin: 140px; /* Aquí controlas qué tan grande es el círculo */
     transition-delay: calc(0.1s * var(--i));
 }
 
 .menu.active li {
-    /* Despliega los 6 iconos en círculo (360 / 6 = 60 grados) */
-    transform: rotate(calc(360deg / 6 * var(--i)));
+    /* Distribuimos los 8 iconos */
+    transform: rotate(calc(360deg / 8 * var(--i)));
 }
 
 .menu li a {
@@ -154,12 +85,14 @@ footer.glass-panel {
     align-items: center;
     width: 40px;
     height: 40px;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    transform: rotate(calc(360deg / -6 * var(--i)));
-    /* Contrarrota para que el icono quede derecho */
+    /* Contrarrotamos los 8 iconos para que no queden de cabeza */
+    transform: rotate(calc(360deg / -8 * var(--i)));
     box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
-    color: var(--clr);
+    color: #fff;
     font-size: 1.5em;
     transition: 0.5s;
 }
@@ -170,12 +103,11 @@ footer.glass-panel {
 }
 
 /* =========================================
-   ANIMACIÓN 2: Animated Navbar Inferior
+   ANIMACIÓN 2: Animated Navbar Inferior (Cristal)
    ========================================= */
 .nav-container-bottom {
     position: fixed;
     bottom: 80px;
-    /* Sobre el footer */
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
@@ -185,12 +117,14 @@ footer.glass-panel {
     position: relative;
     width: 400px;
     height: 70px;
-    background: var(--nav-color);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 .navigation ul {
@@ -220,6 +154,11 @@ footer.glass-panel {
     text-decoration: none;
 }
 
+.navigation ul li a .icon,
+.navigation ul li a .text {
+    color: #ffffff;
+}
+
 .navigation ul li a .icon {
     position: relative;
     display: block;
@@ -227,17 +166,14 @@ footer.glass-panel {
     font-size: 1.5em;
     text-align: center;
     transition: 0.5s;
-    color: var(--bg-color);
 }
 
 .navigation ul li.active a .icon {
     transform: translateY(-32px);
-    color: #fff;
 }
 
 .navigation ul li a .text {
     position: absolute;
-    color: var(--bg-color);
     font-weight: 400;
     font-size: 0.75em;
     letter-spacing: 0.05em;
@@ -251,7 +187,7 @@ footer.glass-panel {
     transform: translateY(10px);
 }
 
-/* El círculo indicador */
+/* El círculo indicador transparente */
 .indicator {
     position: absolute;
     top: -50%;
@@ -259,57 +195,23 @@ footer.glass-panel {
     height: 70px;
     background: var(--indicator-color);
     border-radius: 50%;
-    border: 6px solid var(--bg-color);
+    border: 6px solid rgba(0, 0, 0, 0.2);
     transition: 0.5s;
 }
 
-/* Efecto visual de curva en el indicador (Before y After) */
-.indicator::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -22px;
-    width: 20px;
-    height: 20px;
-    background: transparent;
-    border-top-right-radius: 20px;
-    box-shadow: 1px -10px 0 0 var(--bg-color);
-}
-
+.indicator::before,
 .indicator::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: -22px;
-    width: 20px;
-    height: 20px;
-    background: transparent;
-    border-top-left-radius: 20px;
-    box-shadow: -1px -10px 0 0 var(--bg-color);
+    display: none;
 }
 
 /* Posiciones dinámicas del indicador (5 elementos) */
-.navigation ul li:nth-child(1).active~.indicator {
-    transform: translateX(calc(70px * 0));
-}
+.navigation ul li:nth-child(1).active~.indicator { transform: translateX(calc(70px * 0)); }
+.navigation ul li:nth-child(2).active~.indicator { transform: translateX(calc(70px * 1)); }
+.navigation ul li:nth-child(3).active~.indicator { transform: translateX(calc(70px * 2)); }
+.navigation ul li:nth-child(4).active~.indicator { transform: translateX(calc(70px * 3)); }
+.navigation ul li:nth-child(5).active~.indicator { transform: translateX(calc(70px * 4)); }
 
-.navigation ul li:nth-child(2).active~.indicator {
-    transform: translateX(calc(70px * 1));
-}
-
-.navigation ul li:nth-child(3).active~.indicator {
-    transform: translateX(calc(70px * 2));
-}
-
-.navigation ul li:nth-child(4).active~.indicator {
-    transform: translateX(calc(70px * 3));
-}
-
-.navigation ul li:nth-child(5).active~.indicator {
-    transform: translateX(calc(70px * 4));
-}
-
-/* Efecto Ripple (Onda al hacer clic) */
+/* Efecto Ripple (Onda al hacer clic/hover) */
 .ripple {
     position: absolute;
     background: rgba(41, 253, 83, 0.4);
@@ -320,15 +222,6 @@ footer.glass-panel {
 }
 
 @keyframes animateRipple {
-    0% {
-        width: 0px;
-        height: 0px;
-        opacity: 0.5;
-    }
-
-    100% {
-        width: 100px;
-        height: 100px;
-        opacity: 0;
-    }
+    0% { width: 0px; height: 0px; opacity: 0.5; }
+    100% { width: 100px; height: 100px; opacity: 0; }
 }
